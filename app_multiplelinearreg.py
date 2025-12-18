@@ -9,7 +9,7 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.metrics import mean_absolute_error,mean_squared_error,r2_score
 
 # page configuration #
-slt.set_page_config("Linear Regression App",layout="centered")
+slt.set_page_config("multiple Linear Regression App",layout="centered")
 
 # install requiremnts : pip install -r requirements.txt #
 
@@ -22,8 +22,8 @@ load_css("style.css")
 # title #
 slt.markdown("""
 <div class="card">
-        <h1> Linear Regression </h1>
-        <p>Predict <b>Tip Amount </b>from <b>Total Bill</b> using Linear Regression...</p>
+        <h1>multiple Linear Regression </h1>
+        <p>Predict <b>Tip Amount </b>from <b>Total Bill</b> using multiple Linear Regression...</p>
 </div>  
                         
 """,unsafe_allow_html=True)
@@ -98,4 +98,5 @@ size=slt.slider("Group Size",int(df["size"].min()),df["size"].max(),2)
 input_scaled=scaler.transform([[bill,size]])
 tip=model.predict(input_scaled)[0]
 slt.markdown(f'<div class="prediction-box"> Predicted Tip : $ {tip: .2f}</div>',unsafe_allow_html=True)
+
 slt.markdown('</div>',unsafe_allow_html=True)
